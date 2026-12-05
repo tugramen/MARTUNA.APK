@@ -1,88 +1,55 @@
-window.MARTUNA_APP = (function () {
-  var CFG = window.MARTUNA_CFG;
-  var lang = localStorage.getItem(CFG.langKey) || "es";
-  var theme = localStorage.getItem(CFG.themeKey) || "dark";
-  var cards = [];
-  var streamRef = null;
-
-  try {
-    var raw = localStorage.getItem(CFG.storageKey);
-    if (raw) cards = JSON.parse(raw) || [];
-  } catch (e) {
-    cards = [];
+  function openCashier(idx) {
+    var c = cards[idx];
+    if (!c) return;
+    var cat = getCat(c.cat);
+    var badge = document.getElementById("cashierCat");
+    badge.textContent = cat[lang] || cat.es;
+    badge.style.background = cat.color;
+    document.getElementById("cashierTitle").textContent = c.title;
+    document.getElementById("cashierBarcode").innerHTML = window.MARTUNA_BARCODE.renderSvg(c.code);
+    document.getElementById("cashierNumber").textContent = formatRef(c.code);
+    var ov = document.getElementById("modalCashier");
+    ov.classList.add("open");
+    ov.setAttribute("aria-hidden", "false");
   }
 
-  function t(k) {
-    var d = CFG.i18n[lang] || CFG.i18n.es;
-    return d[k] || k;
+  function closeCashier() {
+    var ov = document.getElementById("modalCashier");
+    ov.classList.remove("open");
+    ov.setAttribute("aria-hidden", "true");
   }
 
-  function saveCards() {
-    try {
-      localStorage.setItem(CFG.storageKey, JSON.stringify(cards));
-    } catch (e) {}
-  }
-
-  function getCat(id) {
+  function openAdd(prefillCode) {
+    var opts = "";
     for (var i = 0; i < CFG.categories.length; i++) {
-      if (CFG.categories[i].id === id) return CFG.categories[i];
+      var ct = CFG.categories[i];
+      opts += '<option value="' + ct.id + '">' + (ct[lang] || ct.es) + '</option>';
     }
-    return CFG.categories[0];
-  }
+    var body = document.getElementById("addBody");
+    body.innerHTML =
+      '<div class="f-group"><label class="f-lbl">' + t("catLbl") + '</label>' +
+      '<select id="inpCat" class="f-sel">' + opts + '</select></div>' +
+      '<div class="f-group"><label class="f-lbl">' + t("titleLbl") + '</label>' +
+      '<input id="inpTitle" class="f-inp" type="text" maxlength="40"></div>' +
+      '<div class="f-group"><label class="f-lbl">' + t("codeLbl") + '</label>' +
+      '<input id="inpCode" class="f-inp" type="text" value="' + esc(prefillCode || "") + '"></div>' +
+      '<button type="button" id="saveCodeBtn" class="save-btn">' + t("saveBtn") + '</button>';
 
-  function applyTheme(th) {
-    theme = th === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", theme);
-    var ic = document.getElementById("themeIcon");
-    if (ic) ic.textContent = theme === "dark" ? "☼" : "☾";
-    try { localStorage.setItem(CFG.themeKey, theme); } catch (e) {}
-  }
-
-  function applyLang(lg) {
-    lang = CFG.i18n[lg] ? lg : "es";
-    document.documentElement.setAttribute("lang", lang);
-    try { localStorage.setItem(CFG.langKey, lang); } catch (e) {}
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t(el.getAttribute("data-i18n"));
-    });
-    document.querySelectorAll("#langSwitch .seg-btn").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
-    });
-    renderList();
-  }
-
-  function formatRef(num) {
-    return String(num || "").replace(/\s+/g, "").replace(/(.{4})/g, "$1 ").trim();
-  }
-
-  function renderList() {
-    var box = document.getElementById("walletList");
-    if (!box) return;
-    if (!cards.length) {
-      box.innerHTML = '<div class="empty-box">' + t("emptyText").replace(/\n/g, "<br>") + '</div>';
-      return;
-    }
-    var html = "";
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      var cat = getCat(c.cat);
-      var catName = cat[lang] || cat.es;
-      html += '<div class="w-card' + (c.paid ? ' is-paid' : '') + '" style="--c-tag:' + cat.color + '" data-idx="' + i + '">' +
-        '<div class="w-top"><span class="w-cat">' + catName + '</span></div>' +
-        '<div class="w-title">' + esc(c.title) + '</div>' +
-        '<div class="w-num">' + esc(formatRef(c.code)) + '</div>' +
-        '<div class="w-foot">' +
-        '<button type="button" class="paid-btn' + (c.paid ? ' done' : '') + '" data-paid="' + i + '">' + (c.paid ? "✓ " + t("paidBtn") : t("unpaidBtn")) + '</button>' +
-        '<button type="button" class="del-btn" data-del="' + i + '">✕</button>' +
-        '</div></div>';
-    }
-    box.innerHTML = html;
-  }
-
-  function esc(s) {
-    return String(s || "").replace(/[&<>"']/g, function (m) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-    });
+    document.getElementById("saveCodeBtn").onclick = function () {
+      var catVal = document.getElementById("inpCat").value;
+      var titleVal = document.getElementById("inpTitle").value.trim();
+      var codeVal = document.getElementById("inpCode").value.trim();
+      if (!codeVal) return;
+      if (!titleVal) {
+        var cObj = getCat(catVal);
+        titleVal = cObj[lang] || cObj.es;
+      }
+      cards.unshift({ cat: catVal, title: titleVal, code: codeVal, paid: false });
+      saveCards();
+      renderList();
+      closeSheet("modalAdd");
+    };
+    openSheet("modalAdd");
   }
   function openCashier(idx) {
     var c = cards[idx];
@@ -147,12 +114,13 @@ window.MARTUNA_APP = (function () {
   function openScan() {
     var body = document.getElementById("scanBody");
     body.innerHTML =
-      '<div class="cam-box"><video id="liveVid" autoplay playsinline muted></video></div>' +
+      '<div id="mCamBox" class="cam-box" style="display:none"><video id="liveVid" autoplay playsinline muted></video></div>' +
       '<p class="f-lbl" style="margin-bottom:12px">' + t("scanHelp") + '</p>' +
       '<label class="gal-btn">' + t("pickImgBtn") +
       '<input id="galInp" type="file" accept="image/*" style="display:none"></label>';
     openSheet("modalScan");
 
+    var camBox = document.getElementById("mCamBox");
     var vid = document.getElementById("liveVid");
     var gal = document.getElementById("galInp");
 
@@ -170,10 +138,14 @@ window.MARTUNA_APP = (function () {
     };
 
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } })
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
         .then(function (st) {
           streamRef = st;
-          vid.srcObject = st;
+          if (camBox) camBox.style.display = "block";
+          if (vid) {
+            vid.srcObject = st;
+            vid.play();
+          }
           var timer = setInterval(function () {
             if (!streamRef) { clearInterval(timer); return; }
             if (vid.readyState >= 2) {
@@ -245,11 +217,20 @@ window.MARTUNA_APP = (function () {
       var dBtn = ev.target.closest("[data-del]");
       if (dBtn) {
         var di = parseInt(dBtn.getAttribute("data-del"), 10);
-        if (confirm(t("delConfirm"))) {
-          cards.splice(di, 1);
-          saveCards();
-          renderList();
+        if (!dBtn.classList.contains("arm")) {
+          dBtn.classList.add("arm");
+          dBtn.textContent = "✓ ?";
+          setTimeout(function () {
+            if (dBtn) {
+              dBtn.classList.remove("arm");
+              dBtn.textContent = "✕";
+            }
+          }, 2500);
+          return;
         }
+        cards.splice(di, 1);
+        saveCards();
+        renderList();
         return;
       }
       var cardEl = ev.target.closest(".w-card");
