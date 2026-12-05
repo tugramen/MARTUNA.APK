@@ -33,19 +33,35 @@ body {
 .app-shell {
   max-width: 480px;
   margin: 0 auto;
-  padding: 16px 16px 40px;
+  padding: 18px 16px 40px;
 }
 .top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #ffffff;
+  padding: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .brand-pill {
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: 1.5px;
-  color: var(--accent);
+  font-weight: 900;
+  font-size: 23px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ff7a18, #e11d48, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .controls {
   display: flex;
@@ -168,191 +184,150 @@ body {
 }
 .del-btn {
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: #ef4444;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 8px;
-}
-.empty-box {
-  text-align: center;
-  padding: 44px 20px;
-  background: var(--card);
-  border: 1px dashed var(--border);
-  border-radius: 18px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-.sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  display: none;
-  align-items: flex-end;
-  z-index: 40;
-}
-.sheet-backdrop.open {
-  display: flex;
-}
-.sheet-panel {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  background: var(--card);
-  border-radius: 22px 22px 0 0;
-  padding: 12px 18px 28px;
-  max-height: 88vh;
-  overflow-y: auto;
-}
-.sheet-grabber {
-  width: 40px;
-  height: 4px;
-  background: var(--border);
-  border-radius: 4px;
-  margin: 0 auto 12px;
-}
-.sheet-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.sheet-title {
-  font-size: 17px;
-  font-weight: 800;
-}
-.close-btn {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  font-size: 15px;
-}
-.f-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.f-lbl {
   font-size: 12px;
   font-weight: 700;
-  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 8px;
 }
-.f-inp, .f-sel {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-}
-.save-btn {
-  width: 100%;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  margin-top: 6px;
-}
-.cam-box {
-  width: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #000000;
-  margin-bottom: 12px;
-}
-.cam-box video {
-  width: 100%;
-  max-height: 260px;
-  object-fit: cover;
-  display: block;
-}
-.gal-btn {
-  width: 100%;
-  padding: 13px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-  display: block;
-}
-.cashier-overlay {
-  position: fixed;
-  inset: 0;
-  background: #ffffff;
-  color: #000000;
-  display: none;
-  flex-direction: column;
-  padding: 18px;
-  z-index: 60;
-}
-.cashier-overlay.open {
-  display: flex;
-}
-.cashier-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.cashier-badge {
-  font-size: 12px;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: #111827;
+.del-btn.arm {
+  background: #ef4444;
   color: #ffffff;
 }
-.cashier-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  border: 1px solid #d1d5db;
-  background: #f3f4f6;
-  color: #000000;
-  font-size: 18px;
-  font-weight: 800;
-}
-.cashier-card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 18px;
-}
-.cashier-title {
-  font-size: 24px;
-  font-weight: 900;
-  color: #000000;
-}
-.cashier-bars {
-  width: 100%;
-  max-width: 360px;
-  padding: 14px 10px;
-  background: #ffffff;
-}
-.cashier-num {
-  font-family: monospace;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #000000;
-  word-break: break-all;
-}
-.cashier-hint {
-  font-size: 13px;
-  font-weight: 700;
-  color: #4b5563;
-}
+  function stopStream() {
+    if (streamRef) {
+      streamRef.getTracks().forEach(function (tr) { tr.stop(); });
+      streamRef = null;
+    }
+  }
+
+  function openScan() {
+    var blank = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+    var body = document.getElementById("scanBody");
+    body.innerHTML =
+      '<div class="cam-box"><video id="liveVid" poster="' + blank + '" autoplay playsinline muted></video></div>' +
+      '<p class="f-lbl" style="margin-bottom:12px">' + t("scanHelp") + '</p>' +
+      '<label class="gal-btn">' + t("pickImgBtn") +
+      '<input id="galInp" type="file" accept="image/*" style="display:none"></label>';
+    openSheet("modalScan");
+
+    var vid = document.getElementById("liveVid");
+    var gal = document.getElementById("galInp");
+
+    gal.onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var img = new Image();
+      img.onload = function () {
+        detectSource(img, function (val) {
+          closeSheet("modalScan");
+          openAdd(val || "");
+        });
+      };
+      img.src = URL.createObjectURL(f);
+    };
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } })
+        .then(function (st) {
+          streamRef = st;
+          vid.srcObject = st;
+          var timer = setInterval(function () {
+            if (!streamRef) { clearInterval(timer); return; }
+            if (vid.readyState >= 2) {
+              detectSource(vid, function (val) {
+                if (val) {
+                  clearInterval(timer);
+                  closeSheet("modalScan");
+                  openAdd(val);
+                }
+              });
+            }
+          }, 450);
+        }).catch(function () {});
+    }
+  }
+
+  function detectSource(src, cb) {
+    if ("BarcodeDetector" in window) {
+      try {
+        var det = new window.BarcodeDetector();
+        det.detect(src).then(function (res) {
+          cb(res && res.length ? res[0].rawValue : "");
+        }).catch(function () { cb(""); });
+        return;
+      } catch (e) {}
+    }
+    cb("");
+  }
+
+  function openSheet(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSheet(id) {
+    if (id === "modalScan") stopStream();
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+  }
+
+  function init() {
+    applyTheme(theme);
+    applyLang(lang);
+    document.getElementById("themeToggle").onclick = function () {
+      applyTheme(theme === "dark" ? "light" : "dark");
+    };
+    document.querySelectorAll("#langSwitch .seg-btn").forEach(function (b) {
+      b.onclick = function () { applyLang(b.getAttribute("data-lang")); };
+    });
+    document.getElementById("btnOpenAdd").onclick = function () { openAdd(""); };
+    document.getElementById("btnScanLive").onclick = openScan;
+    document.getElementById("closeCashier").onclick = closeCashier;
+    document.querySelectorAll("[data-close]").forEach(function (b) {
+      b.onclick = function () { closeSheet(b.getAttribute("data-close")); };
+    });
+    document.getElementById("walletList").onclick = function (ev) {
+      var pBtn = ev.target.closest("[data-paid]");
+      if (pBtn) {
+        var pi = parseInt(pBtn.getAttribute("data-paid"), 10);
+        cards[pi].paid = !cards[pi].paid;
+        saveCards();
+        renderList();
+        return;
+      }
+      var dBtn = ev.target.closest("[data-del]");
+      if (dBtn) {
+        var di = parseInt(dBtn.getAttribute("data-del"), 10);
+        if (!dBtn.classList.contains("arm")) {
+          dBtn.classList.add("arm");
+          dBtn.textContent = "✓ ?";
+          setTimeout(function () {
+            if (dBtn) {
+              dBtn.classList.remove("arm");
+              dBtn.textContent = "✕";
+            }
+          }, 2500);
+          return;
+        }
+        cards.splice(di, 1);
+        saveCards();
+        renderList();
+        return;
+      }
+      var cardEl = ev.target.closest(".w-card");
+      if (cardEl) {
+        openCashier(parseInt(cardEl.getAttribute("data-idx"), 10));
+      }
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  return {};
+})();
