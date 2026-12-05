@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>MARTUNA</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" class="app-shell">
+<header class="top-bar">
+<div class="brand-pill">MARTUNA</div>
+<div class="controls">
+<div class="lang-group" id="langSwitch">
+<button type="button" class="seg-btn active" data-lang="es">ES</button>
+<button type="button" class="seg-btn" data-lang="en">EN</button>
+<button type="button" class="seg-btn" data-lang="tr">TR</button>
+</div>
+<button type="button" id="themeToggle" class="theme-btn" aria-label="Theme">
+<span id="themeIcon">☼</span>
+</button>
+</div>
+</header>
+<section class="action-bar">
+<button type="button" class="act-btn act-cam" id="btnScanLive">
+<span class="act-ico">📷</span>
+<span data-i18n="scanCam">Escanear</span>
+</button>
+<button type="button" class="act-btn act-add" id="btnOpenAdd">
+<span class="act-ico">＋</span>
+<span data-i18n="addCode">Nuevo Código</span>
+</button>
+</section>
+<main class="wallet-list" id="walletList"></main>
+<div id="modalAdd" class="sheet-backdrop" aria-hidden="true">
+<div class="sheet-panel">
+<div class="sheet-grabber"></div>
+<div class="sheet-head">
+<h2 class="sheet-title" data-i18n="addModalTitle">Nuevo Código</h2>
+<button type="button" class="close-btn" data-close="modalAdd">✕</button>
+</div>
+<div class="sheet-body" id="addBody"></div>
+</div>
+</div>
+<div id="modalScan" class="sheet-backdrop" aria-hidden="true">
+<div class="sheet-panel">
+<div class="sheet-grabber"></div>
+<div class="sheet-head">
+<h2 class="sheet-title" data-i18n="scanModalTitle">Escanear Código</h2>
+<button type="button" class="close-btn" data-close="modalScan">✕</button>
+</div>
+<div class="sheet-body" id="scanBody"></div>
+</div>
+</div>
+<div id="modalCashier" class="cashier-overlay" aria-hidden="true">
+<div class="cashier-top">
+<span id="cashierCat" class="cashier-badge"></span>
+<button type="button" id="closeCashier" class="cashier-close">✕</button>
+</div>
+<div class="cashier-card">
+<h2 id="cashierTitle" class="cashier-title"></h2>
+<div id="cashierBarcode" class="cashier-bars"></div>
+<div id="cashierNumber" class="cashier-num"></div>
+<p class="cashier-hint" data-i18n="cashierHint">Muestra este código en caja OXXO</p>
+</div>
+</div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/barcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
