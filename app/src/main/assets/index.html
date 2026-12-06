@@ -22,15 +22,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .action-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .act-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px;border-radius:14px;border:none;font-size:14px;font-weight:700;color:#fff}
 .act-cam{background:#2563eb}.act-add{background:var(--accent)}
-.wallet-list{display:flex;flex-direction:column;gap:12px}
-.w-card{position:relative;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--c-tag,var(--accent));border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.wallet-list{display:flex;flex-direction:column;gap:10px}
+.w-card{position:relative;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--c-tag,var(--accent));border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;transition:transform .18s ease}
 .w-card.is-paid{opacity:.62}.w-top{display:flex;align-items:center;justify-content:space-between}
-.w-cat{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--c-tag,var(--accent))}
-.w-title{font-size:18px;font-weight:800}.w-num{font-family:monospace;font-size:14px;color:var(--muted);letter-spacing:1px}
-.w-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-.paid-btn{border:1px solid var(--border);background:transparent;color:var(--text);font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px}
+.w-cat{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--c-tag,var(--accent))}
+.w-title{font-size:15px;font-weight:700;color:var(--muted)}
+.w-num{font-family:monospace;font-size:19px;font-weight:800;color:var(--text);letter-spacing:1.2px;word-break:break-all;margin:2px 0}
+.w-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.paid-btn{border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:4px 9px;border-radius:7px}
 .paid-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.del-btn{background:transparent;border:1px solid transparent;color:#ef4444;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px}
+.del-btn{background:transparent;border:1px solid transparent;color:#ef4444;font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px}
 .del-btn.arm{background:#ef4444;color:#fff}.empty-box{display:none}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;z-index:40}
 .sheet-backdrop.open{display:flex}
@@ -44,7 +45,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .f-inp,.f-sel{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px}
 .save-btn{width:100%;padding:14px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:800;margin-top:6px}
 .cam-box{width:100%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:12px}
-.cam-box video{width:100%;max-height:260px;object-fit:cover;display:block}
+.cam-box video{width:100%;max-height:260px;object-fit:cover;display:none}
 .gal-btn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-weight:700;text-align:center;display:block}
 .cashier-overlay{position:fixed;inset:0;background:#fff;color:#000;display:none;flex-direction:column;padding:18px;z-index:60}
 .cashier-overlay.open{display:flex}
@@ -72,7 +73,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 <button type="button" class="seg-btn" data-lang="tr">TR</button>
 </div>
 <button type="button" id="themeToggle" class="theme-btn" aria-label="Theme">
-<span id="themeIcon">☼</span>
+<span id="themeIcon">&#9788;</span>
 </button>
 </div>
 </header>
@@ -82,8 +83,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 <span data-i18n="scanCam">Escanear</span>
 </button>
 <button type="button" class="act-btn act-add" id="btnOpenAdd">
-<span class="act-ico">＋</span>
-<span data-i18n="addCode">Nuevo Código</span>
+<span class="act-ico">&#43;</span>
+<span data-i18n="addCode">Nuevo C&#243;digo</span>
 </button>
 </section>
 <main class="wallet-list" id="walletList"></main>
@@ -91,8 +92,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 <div class="sheet-panel">
 <div class="sheet-grabber"></div>
 <div class="sheet-head">
-<h2 class="sheet-title" data-i18n="addModalTitle">Nuevo Código</h2>
-<button type="button" class="close-btn" data-close="modalAdd">✕</button>
+<h2 class="sheet-title" data-i18n="addModalTitle">Nuevo C&#243;digo</h2>
+<button type="button" class="close-btn" data-close="modalAdd">&#10005;</button>
 </div>
 <div class="sheet-body" id="addBody"></div>
 </div>
@@ -101,8 +102,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 <div class="sheet-panel">
 <div class="sheet-grabber"></div>
 <div class="sheet-head">
-<h2 class="sheet-title" data-i18n="scanModalTitle">Escanear Código</h2>
-<button type="button" class="close-btn" data-close="modalScan">✕</button>
+<h2 class="sheet-title" data-i18n="scanModalTitle">Escanear C&#243;digo</h2>
+<button type="button" class="close-btn" data-close="modalScan">&#10005;</button>
 </div>
 <div class="sheet-body" id="scanBody"></div>
 </div>
@@ -110,13 +111,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 <div id="modalCashier" class="cashier-overlay" aria-hidden="true">
 <div class="cashier-top">
 <span id="cashierCat" class="cashier-badge"></span>
-<button type="button" id="closeCashier" class="cashier-close">✕</button>
+<button type="button" id="closeCashier" class="cashier-close">&#10005;</button>
 </div>
 <div class="cashier-card">
 <h2 id="cashierTitle" class="cashier-title"></h2>
 <div id="cashierBarcode" class="cashier-bars"></div>
 <div id="cashierNumber" class="cashier-num"></div>
-<p class="cashier-hint" data-i18n="cashierHint">Muestra este código en caja OXXO</p>
+<p class="cashier-hint" data-i18n="cashierHint">Muestra este c&#243;digo en caja OXXO</p>
 </div>
 </div>
 </div>
